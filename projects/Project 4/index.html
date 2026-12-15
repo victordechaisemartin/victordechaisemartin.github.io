@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -129,7 +129,7 @@
                 Once the data is uniformly in string format, we apply a text cleaning function.
             </p>
 
-            <pre><code class="language-python"></code>
+            <pre><code class="language-python">
     # Define a function to clean the text
     def clean_text(text):
         # Tokenization and cleaning
@@ -149,7 +149,7 @@
                 This function tokenizes the text, filters out punctuation and stopwords - common words that add noise rather than information to the model.
             </p>
 
-            <pre><code class="language-python"></code>
+            <pre><code class="language-python">
     # Tokenize the text data
     tokenizer = Tokenizer()
     tokenizer.fit_on_texts(data['cleaned_text'])
@@ -169,6 +169,7 @@
                 By applying these preprocessing steps, we transform the raw text into a format that a neural network can work with, enabling the model to focus on the most meaningful aspects of the text data. 
                 This is a critical phase that often determines the performance of the model as it learns to distinguish between different categories of comments based on their textual content.
             </p>
+        </div>
 
         <div class="data-modelling">
             <h2>Data Modelling</h2>
@@ -184,7 +185,7 @@
                 This approach aims to capture the intricacies of language used in toxic comments, which can be subtle and context-dependent. 
                 By combining LSTM with attention and convolutional layers, we get the benefits of both sequential and hierarchical feature extraction.
             </p>
-            <pre><code class="language-python"></code>
+            <pre><code class="language-python">
     # Model definition
     input_layer = Input(shape=(100,))
     embedding_layer = Embedding(emb_len, 128)(input_layer)

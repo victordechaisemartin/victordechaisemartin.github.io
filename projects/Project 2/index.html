@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -120,7 +120,7 @@
                 Subsequently, we enrich our dataset by extracting and including 'Day of the Week' and 'Hour' columns, thereby integrating crucial temporal features that can significantly influence glucose level patterns. 
                 Lastly, to ensure the model's relevance and immediacy in forecasting, we refine our dataset to encompass only the most recent three months of data, providing a focused and up-to-date temporal window for our analysis.
             </p>
-            <pre><code class="language-python"></code>
+            <pre><code class="language-python">
     glucose = diab_data[['Device Timestamp','Historic Glucose mg/dL']]
     glucose = glucose.dropna(subset=['Historic Glucose mg/dL'])
     glucose['Device Timestamp'] = pd.to_datetime(glucose['Device Timestamp'])
@@ -204,7 +204,7 @@
                 To improve our model we can also try to add the insulin data to our model.
             </p>
 
-            <pre><code class="language-python"></code>
+            <pre><code class="language-python">
     # Prepare the data
     X_train = train_data[['DayOfWeek', 'HourOfDay', 'bolus']]
     y_train = train_data['Historic Glucose mg/dL'].astype(float)

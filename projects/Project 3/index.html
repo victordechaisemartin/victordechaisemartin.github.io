@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -173,7 +173,7 @@
                 Finally, we use a fully connected linear layer to reduce our output to the number of classes we have. In this case we only have 2. We have to be careful when defining the input size for the fully connected layer as the original input size has changed with the convolutional layers.<br><br>
                 For the second model, we will try adding a third convolutional layer to see the differences in performance.
             </p>
-            <pre><code class="language-python"></code>
+            <pre><code class="language-python">
     class ConvNet_3L(nn.Module):
         def __init__(self):
             super(ConvNet_3L, self).__init__()
@@ -208,7 +208,7 @@
                 The input size for the fully connected layer is also different because of the third layer. <br><br>
                 We will also try another different architecture for this project : the VGG16.
             </p>
-            <pre><code class="language-python"></code>
+            <pre><code class="language-python">
     class ConvNet_VGG16(nn.Module):
         def __init__(self, num_classes=2):
             super(ConvNet_VGG16, self).__init__()
@@ -281,7 +281,7 @@
                 This architecture is good for image classification as it is uniformal. It is also deep enough to learn a wide range of features and also had an increased receptive field.<br><br>
                 Finally, the last architecture we will try out is the ResNet. 
             </p>
-            <pre><code class="language-python"></code>
+            <pre><code class="language-python">
     class ResidualBlock(nn.Module):
         def __init__(self, in_channels, out_channels, stride=1, downsample=None):
             super(ResidualBlock, self).__init__()

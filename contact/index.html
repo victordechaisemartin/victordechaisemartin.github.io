@@ -7,6 +7,7 @@
 	<link rel="icon" href="../ressources/images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="../ressources/styles/style.css">
     <script src="https://kit.fontawesome.com/cb30d04475.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
     <nav>
@@ -46,6 +47,7 @@
             
             <button type="button" id="send-mail" class="cta-button">Send Message</button>
         </form>
+        <p id="form-status"></p>
     </section>       
 
     <footer>
@@ -53,12 +55,14 @@
     </footer>
 
     <script>
+        emailjs.init('abc123');
         document.getElementById('send-mail').addEventListener('click', function() {
+            var status = document.getElementById('form-status');
             emailjs.sendForm('service_pj4f0qs', 'template_lrauv4m', '#contact-form')
-              .then(function(response) {
-                 console.log('SUCCESS!', response.status, response.text);
-              }, function(error) {
-                 console.log('FAILED...', error);
+              .then(function() {
+                 status.textContent = 'Message sent successfully!';
+              }, function() {
+                 status.textContent = 'Failed to send message. Please try again.';
               });
           });
     </script>
