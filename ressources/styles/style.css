@@ -142,6 +142,36 @@ main {
 	text-align: center;
 }
 
+.role-subtitle {
+	font-size: 1rem !important;
+	color: #aaa !important;
+	letter-spacing: 0.05em;
+	margin-bottom: 0.5rem !important;
+}
+
+.cta-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	justify-content: center;
+	margin-top: 1.5rem;
+}
+
+.cta-buttons .cta-button {
+	margin-top: 0;
+}
+
+.cta-button-secondary {
+	background-color: transparent;
+	color: #7DF9FF;
+	border: 2px solid #7DF9FF;
+}
+
+.cta-button-secondary:hover, .cta-button-secondary:focus {
+	background-color: #7DF9FF;
+	color: #1B1B1B;
+}
+
 .cta-button {
 	display: block; /* Change from inline-block to block */
 	margin-inline: auto;
@@ -240,7 +270,41 @@ main {
 
 .skills-section {
 	width: 100%;
+	padding: 0px 0px 20px 0px;
+}
+
+.certifications-section {
+	width: 100%;
 	padding: 0px 0px 100px 0px;
+}
+
+.cert-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2rem;
+	margin-top: 1rem;
+}
+
+.cert-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	width: 140px;
+}
+
+.cert-item img {
+	width: 100px;
+	height: 100px;
+	object-fit: contain;
+	border-radius: 0;
+}
+
+.cert-item p {
+	font-size: 0.85rem;
+	color: #aaa;
+	margin-top: 0.5rem;
+	text-align: center;
 }
 
 .education {
@@ -312,6 +376,19 @@ main {
 
 .project h2 {
 	text-align: center;
+}
+
+.domain-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 20px;
+	font-size: 0.75rem;
+	font-weight: bold;
+	background-color: #1B1B1B;
+	color: #7DF9FF;
+	border: 1px solid #7DF9FF;
+	margin-top: 4px;
+	margin-bottom: 4px;
 }
 
 .lm-button {
@@ -523,7 +600,15 @@ pre {
 
 #contact h1 {
     color: #7DF9FF;
+    margin-bottom: 1rem;
+}
+
+.contact-intro {
+    max-width: 600px;
+    text-align: center;
+    color: #ccc;
     margin-bottom: 2rem;
+    line-height: 1.6;
 }
 
 #contact-form {
