@@ -60,8 +60,10 @@
             </p>
             <!-- Plot 1  -->
             <div class="plot-item">
-                <img src="../../ressources/images/project3/plot1.png" alt="Plot of 10 images with their labels">
-                <figcaption>Fig 1: Plot of 10 images with their labels</figcaption>
+                <figure>
+                    <img src="../../ressources/images/project3/plot1.png" alt="Plot of 10 images with their labels">
+                    <figcaption>Fig 1: Plot of 10 images with their labels</figcaption>
+                </figure>
                 <p>
                     As you can see, each slide shows a magnified view of tissue samples stained to highlight cellular structures and anomalies.
                     The top row, labeled '0', represents biopsy slides that have been identified as benign, showing no signs of cancer. The bottom row, labeled '1', contains images of biopsy slides that are malignant, indicating the presence of cancer.<br><br>
@@ -71,8 +73,10 @@
 
             <!-- Plot 2 -->
             <div class="plot-item">
-                <img src="../../ressources/images/project3/plot2.png" alt="Data Label Distribution">
-                <figcaption>Fig 2: Data Label Distribution</figcaption>
+                <figure>
+                    <img src="../../ressources/images/project3/plot2.png" alt="Data Label Distribution">
+                    <figcaption>Fig 2: Data Label Distribution</figcaption>
+                </figure>
                 <p>The training set distribution is visualized on the left with a light blue bar, representing the frequency of each class label, whereas the validation set on the right is depicted with two gold bars. 
                     The consistent height of the bars across both training and validation sets suggests an even class distribution, which is essential for training unbiased and well-generalized machine learning models. <br><br>
                     This balanced distribution is particularly important in medical datasets where the accurate detection of conditions, such as cancer, is critical.
@@ -128,8 +132,10 @@
                 We then apply horizontal and vertical random flips to augment our data.
             </p>
             <div class="plot-item">
-                <img src="../../ressources/images/project3/plot3.png" alt="Explaining Data Augmentation">
-                <figcaption>Fig 3: Data Augmentation with Flipping Example</figcaption>
+                <figure>
+                    <img src="../../ressources/images/project3/plot3.png" alt="Explaining Data Augmentation">
+                    <figcaption>Fig 3: Data Augmentation with Flipping Example</figcaption>
+                </figure>
                 <p><strong>Data augmentation: </strong>
                     The concept of data augmentation with flipping is particularly important in the context of medical imaging. 
                     It artificially expands the training dataset by creating modified versions of images, which helps the model to generalize better by learning from a more diverse set of examples.
@@ -352,8 +358,10 @@
             To compare the performances of these three different models, we can plot the training and validation loss on 10 epochs.
         </p>
         <div class="plot-item">
-            <img src="../../ressources/images/project3/plot4.png" alt="Training/Validation Loss">
-            <figcaption>Fig 4: Training/Validation Loss</figcaption>
+            <figure>
+                <img src="../../ressources/images/project3/plot4.png" alt="Training/Validation Loss">
+                <figcaption>Fig 4: Training/Validation Loss</figcaption>
+            </figure>
             <p>
                 Here you can see that the model that performs the best is the three layer convolutional layers. 
                 This was expected as the VGG16 and ResNet are more complex and very deep. 
@@ -363,8 +371,10 @@
             </p>
         </div>
         <div class="plot-item">
-            <img src="../../ressources/images/project3/plot5.png" alt="Confusion Matrix for our models">
-            <figcaption>Fig 5: Confusion Matrix for our models</figcaption>
+            <figure>
+                <img src="../../ressources/images/project3/plot5.png" alt="Confusion Matrix for our models">
+                <figcaption>Fig 5: Confusion Matrix for our models</figcaption>
+            </figure>
             <p>
                 These results confirm what we previously said.
                 However, to improve the accuracy of our VGG16 and ResNet models, we can try transfer learning.
