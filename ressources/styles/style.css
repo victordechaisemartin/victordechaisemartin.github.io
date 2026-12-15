@@ -7,6 +7,41 @@
     box-sizing: border-box;
 }
 
+:root {
+	/* Colours */
+	--color-canvas:      #1B1B1B;
+	--color-cyan:        #7DF9FF;
+	--color-cyan-hover:  #6EC6FF;
+	--color-text:        #ffffff;
+	--color-muted:       #aaaaaa;
+	--color-surface:     #242424;
+	--color-hairline:    #333333;
+	--color-card-bg:     #ffffff;
+	--color-card-text:   #1B1B1B;
+
+	/* Domain badge hues */
+	--badge-time-series: #7DF9FF;
+	--badge-healthcare:  #fec5fb;
+	--badge-cv:          #9d95ff;
+	--badge-nlp:         #abff84;
+
+	/* Typography */
+	--font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+	/* Spacing (4px base) */
+	--space-2:  8px;
+	--space-3:  12px;
+	--space-4:  16px;
+	--space-6:  24px;
+	--space-8:  32px;
+	--space-16: 64px;
+	--space-20: 80px;
+
+	/* Layout */
+	--page-max-width: 1280px;
+	--section-gap:    80px;
+}
+
 body {
 	height: 100%;
 	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -132,6 +167,8 @@ main {
 	font-size: 2rem;
 	margin-bottom: 1.5rem;
 	color: #7DF9FF;
+	letter-spacing: -0.02em;
+	line-height: 1.0;
 }
 
 .content p {
@@ -228,6 +265,8 @@ main {
 	margin-top: 1rem;
 	color: #7DF9FF;
 	text-align: left;
+	letter-spacing: -0.02em;
+	line-height: 1.0;
 }
 
 #about img {
@@ -244,7 +283,8 @@ main {
 	text-align: left;
 	border-bottom: 2px solid #fff;
 	padding-bottom: 10px;
-	text-align: justify;
+	letter-spacing: -0.01em;
+	line-height: 1.1;
 }
 
 #about h3 {
@@ -253,6 +293,7 @@ main {
 	margin-top: 10px;
 	color: #7DF9FF;
 	text-align: left;
+	letter-spacing: -0.01em;
 }
 
 #about li, p {
@@ -265,17 +306,20 @@ main {
   
 .work-experience {
 	width: 100%;
-	padding: 0px 0px 20px 0px;
+	padding: 2rem 0px 20px 0px;
+	border-top: 1px solid #333;
 }
 
 .skills-section {
 	width: 100%;
-	padding: 0px 0px 20px 0px;
+	padding: 2rem 0px 20px 0px;
+	border-top: 1px solid #333;
 }
 
 .certifications-section {
 	width: 100%;
-	padding: 0px 0px 100px 0px;
+	padding: 2rem 0px 100px 0px;
+	border-top: 1px solid #333;
 }
 
 .cert-grid {
@@ -309,7 +353,8 @@ main {
 
 .education {
 	width: 100%;
-	padding: 0px 0px 20px 0px;
+	padding: 2rem 0px 20px 0px;
+	border-top: 1px solid #333;
 }
 
 .time-period, .location {
@@ -328,7 +373,7 @@ main {
 /* PROJECT SECTION ----------------------------------------------------------------- */
 .projects-container {
 	display: flex;
-	max-width: 1200px;
+	max-width: 1280px;
 	margin: auto auto 100px auto;
 	padding: 20px;
 	align-items: center; /* Vertically center the image */
@@ -357,7 +402,6 @@ main {
 	height: 90%;
 	width: 400px;
 	margin: 20px;
-	box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 	padding: 15px;
 	background-color: white;
 	border-radius: 10px;
@@ -384,11 +428,26 @@ main {
 	border-radius: 20px;
 	font-size: 0.75rem;
 	font-weight: bold;
-	background-color: #1B1B1B;
+	background-color: transparent;
 	color: #7DF9FF;
 	border: 1px solid #7DF9FF;
 	margin-top: 4px;
 	margin-bottom: 4px;
+}
+
+.domain-badge.badge-healthcare {
+	color: #fec5fb;
+	border-color: #fec5fb;
+}
+
+.domain-badge.badge-cv {
+	color: #9d95ff;
+	border-color: #9d95ff;
+}
+
+.domain-badge.badge-nlp {
+	color: #abff84;
+	border-color: #abff84;
 }
 
 .lm-button {
@@ -407,10 +466,9 @@ main {
 	cursor: pointer;
 }
 
-.lm-button:hover, .cta-button:focus {
+.lm-button:hover, .lm-button:focus {
 	background-color: #6EC6FF;
 	color: white;
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 	transform: translateY(-2px);
 }
 
@@ -456,12 +514,15 @@ main {
 	margin-bottom: 1rem;
 	color: #7DF9FF;
 	text-align: left;
+	letter-spacing: -0.02em;
+	line-height: 1.0;
 }
 
 .project-content h2 {
 	font-size: 2rem;
 	margin-top: 60px;
 	color: #7DF9FF;
+	letter-spacing: -0.01em;
 }
 
 .plot-gallery {
@@ -557,10 +618,9 @@ pre {
 }
 
 .project-card {
-    width: 100%; /* Adjust the width as needed */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Optional */
-    margin-bottom: 10px; /* Space at the bottom of each card */
-    transition: transform 0.3s ease; /* Smooth transition for hover effect */
+    width: 100%;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
 }
 
 .project-card a {
@@ -654,6 +714,7 @@ footer {
     width: 100%;
     padding: 0.5rem;
     background-color: #1B1B1B;
+    border-top: 1px solid #333;
     z-index: 1000;
 }
 
@@ -738,6 +799,7 @@ footer p {
 	
 	.content h1 {
 		font-size: 4rem;
+		letter-spacing: -0.03em;
 	}
 	
 	.content p {
