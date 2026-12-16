@@ -42,6 +42,10 @@ No justified text, no all-caps labels.
 - **Buttons:** outlined pills that fill on hover, never filled at rest. `.cta-button` by
   default, `.lm-button` in project rows, `.cta-button-lead` (gradient outline) for the one
   main action on a page, `.cta-button-dark` on cream.
+- **Top bar:** the only navigation. Projects, About me and Contact in bold cream text, with
+  the current page underlined. No pill, no grey.
+- **Home opening:** role, tagline and one button (Download CV) under the name; the dots and
+  their buttons on the right, with a link to the selected project. Don't repeat the top bar.
 - **Project row** (`.project`): artwork left, name in the project colour, one large sentence,
   one button. No cards, no boxes.
 - **Artwork:** an empty `<div class="art" data-art="bars|curve|cells|talk">`, drawn by

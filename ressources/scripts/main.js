@@ -33,7 +33,7 @@ else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.is
 /* ---------- hero: noise settles into a pattern ---------- */
 var cv=d.getElementById('dots');if(cv)(function(){
 var cx=cv.getContext('2d'),hero=cv.parentNode,band=d.getElementById('band');
-var caps=['The shape of a day of traffic','The shape of a day of glucose, highs and lows in orange','Tumour cells among healthy ones','Toxic words picked out of a thread'];
+var caps=['The shape of a day of traffic.','A day of glucose, highs and lows in orange.','Tumour cells among healthy ones.','Toxic words picked out of a thread.'];
 var C={cyan:[125,249,255],blue:[47,140,255],pink:[254,197,251],orange:[255,135,9],lilac:[157,149,255],dim:[88,87,104],lime:[171,255,132],grey:[84,92,78]};
 var P=[],cur=0,W=0,H=0,dpr=1,raf=0,ptr=null,vis=true;
 function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
@@ -63,7 +63,7 @@ function frame(){raf=0;var move=0;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(
 function go(){if(!raf)raf=requestAnimationFrame(frame)}
 size();aim(0,still?2:1);
 var bt=[].slice.call(d.querySelectorAll('.tag'));
-bt.forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.p;bt.forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.getElementById('cap').textContent=caps[cur];aim(cur,still?2:0)})});
+bt.forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.p;bt.forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.getElementById('cap').textContent=caps[cur];d.getElementById('cap-link').href='./projects/Project '+(cur+1)+'/index.html';aim(cur,still?2:0)})});
 hero.addEventListener('pointermove',function(e){if(still||e.pointerType==='touch')return;var h=hero.getBoundingClientRect();ptr=[e.clientX-h.left,e.clientY-h.top];go()});
 hero.addEventListener('pointerleave',function(){ptr=null;go()});
 var lw=innerWidth,tm;addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){if(innerWidth===lw&&hero.clientHeight===H)return;lw=innerWidth;size();P=[];aim(cur,2)},120)});
