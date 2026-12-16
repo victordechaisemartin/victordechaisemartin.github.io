@@ -105,18 +105,15 @@ nav {
 .nav-links {
 	list-style-type: none;
 	display: flex;
-	gap: 0.6rem;
+	gap: 1.4rem;
 	align-items: center;
 	justify-content: center;
-	background-color: var(--color-hairline);
-	padding: 0.2rem;
-	border-radius: 10px;
-	transition: background-color 0.3s;
+	padding: 0;
+	margin: 0;
 }
 
 .nav-links li {
-	padding: 0.3rem 0.6rem 0.6rem;
-	border-radius: 15px;
+	padding: 0.2rem 0;
 }
 
 .nav-links a {
@@ -148,6 +145,19 @@ nav {
 	bottom: -2px;
 }
 
+/* Contact nav link — outlined pill CTA */
+.nav-links li.nav-cta a {
+	border: 1.5px solid var(--color-cyan);
+	border-radius: 100px;
+	padding: 0.35rem 1.1rem;
+	color: var(--color-cyan);
+}
+
+.nav-links li.nav-cta a::after,
+.nav-links li.nav-cta a:hover::after {
+	display: none;
+}
+
 main {
 	width: 100%;
 	display: flex;
@@ -156,16 +166,17 @@ main {
 	justify-content: center;
 	animation: fadeIn 1s ease-out;
 	margin-top: 20px;
-	margin-bottom: 50px;
+	margin-bottom: 0;
+	min-height: calc(100vh - 160px);
 }
 
 .content h1 {
-	font-size: 2rem;
+	font-size: 2.5rem;
 	font-weight: 700;
 	margin-bottom: 1.5rem;
 	color: var(--color-cyan);
-	letter-spacing: -0.03em;
-	line-height: 1.0;
+	letter-spacing: -0.05em;
+	line-height: 0.92;
 }
 
 .content p {
@@ -198,7 +209,8 @@ main {
 .cta-button-secondary {
 	background-color: transparent;
 	color: var(--color-cyan);
-	border: 2px solid var(--color-cyan);
+	border: 1.5px solid var(--color-cyan);
+	border-radius: 100px;
 }
 
 .cta-button-secondary:hover, .cta-button-secondary:focus {
@@ -214,7 +226,7 @@ main {
 	background-color: var(--color-cyan);
 	color: var(--color-canvas);
 	text-decoration: none;
-	border-radius: 10px;
+	border-radius: 100px;
 	font-weight: bold;
 	font-size: 1rem;
 	transition: all 0.3s ease;
@@ -457,7 +469,7 @@ main {
 	background-color: var(--color-cyan);
 	color: var(--color-canvas);
 	text-decoration: none;
-	border-radius: 10px;
+	border-radius: 100px;
 	font-weight: bold;
 	font-size: 1rem;
 	transition: all 0.3s ease;
@@ -689,9 +701,12 @@ pre {
 #contact-form textarea {
 	padding: 1rem;
 	margin-bottom: 1.5rem;
-	border: none;
-	border-radius: 5px;
+	border: 1px solid var(--color-hairline);
+	border-radius: 8px;
 	font-family: var(--font-body);
+	background-color: var(--color-surface);
+	color: white;
+	font-size: 1rem;
 }
 
 #contact-form button {
@@ -779,11 +794,12 @@ footer p {
 
 	main {
 		width: 100%;
-		justify-content: space-around;
+		justify-content: space-between;
 		flex-direction: row;
-		padding: 0rem 1rem 2rem 3rem;
-		margin-top: 150px;
-		align-items: flex-start;
+		padding: 0 4rem;
+		margin-top: 70px;
+		min-height: calc(100vh - 70px);
+		align-items: center;
 	}
 
 	.content {
@@ -797,8 +813,9 @@ footer p {
 	}
 
 	.content h1 {
-		font-size: 4rem;
-		letter-spacing: -0.03em;
+		font-size: clamp(3rem, 8vw, 7rem);
+		letter-spacing: -0.05em;
+		line-height: 0.92;
 	}
 
 	.content p {
@@ -813,10 +830,10 @@ footer p {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		flex: 1;
-		flex-basis: 50%;
-		max-width: 50%;
+		flex: 0 0 38%;
+		max-width: 38%;
 		padding: 20px;
+		opacity: 0.85;
 	}
 
 	.homepage-illustration img {
