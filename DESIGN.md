@@ -42,6 +42,9 @@ No justified text, no all-caps labels.
 - **Buttons:** outlined pills that fill on hover, never filled at rest. `.cta-button` by
   default, `.lm-button` in project rows, `.cta-button-lead` (gradient outline) for the one
   main action on a page, `.cta-button-dark` on cream.
+- **Logo:** nine cream dots in a V, no box around it. On hover the dots scatter and settle
+  back in the project colours. The browser tab icons (`favicon.svg`, `favicon.ico`,
+  `apple-touch-icon.png`) use the same V on black.
 - **Top bar:** the only navigation. Projects, About me and Contact in bold cream text, with
   the current page underlined. No pill, no grey.
 - **Home opening:** role, tagline and one button (Download CV) under the name; the dots and
