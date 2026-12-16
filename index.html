@@ -1,56 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Victor de Chaisemartin — AI &amp; Data Science Consultant</title>
-    <meta name="description" content="Portfolio of Victor de Chaisemartin, AI &amp; Data Science Consultant at Sia Partners. Data science projects in forecasting, computer vision, NLP and healthcare.">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Victor de Chaisemartin — AI &amp; Data Science Consultant</title>
+	<meta name="description" content="Portfolio of Victor de Chaisemartin, AI &amp; Data Science Consultant at Sia Partners. Data science projects in forecasting, computer vision, NLP and healthcare.">
 	<link rel="icon" href="./ressources/images/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="./ressources/styles/style.css">
-    <script src="https://kit.fontawesome.com/cb30d04475.js" crossorigin="anonymous"></script>
+	<link rel="preload" href="./ressources/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="./ressources/styles/style.css">
 </head>
 <body>
-    <nav>
-        <div class="logo">
-	    	<img src="./ressources/images/Logo.png" alt="Victor's Logo">
-	    	<span class="portfolio-text">Victor's Portfolio</span>
+	<a class="skip" href="#main">Skip to content</a>
+	<nav aria-label="Main">
+		<a class="logo" href="./index.html" aria-label="Victor de Chaisemartin, home"><img src="./ressources/images/logo-mark.png" alt="" width="40" height="39"></a>
+		<div class="nav-links">
+			<a href="./projects/index.html">Projects</a>
+			<a href="./about/index.html">About me</a>
 		</div>
-		<div class="nav-container">
-			<div class="social-media-links">
-				<a href="https://github.com/victordechaisemartin" target="_blank" rel="noopener noreferrer">
-						<i class="fab fa-github"></i>
-				</a>
-				<a href="https://linkedin.com/in/victor-de-chaisemartin/" target="_blank" rel="noopener noreferrer">
-					<i class="fab fa-linkedin-in"></i>
-				</a>
-			</div>
-			<div class="nav-links">
-					<li><a href="index.html" class="active">Home</a></li>
-					<li><a href="./projects/index.html">Projects</a></li>
-					<li><a href="./about/index.html">About me</a></li>
-					<li class="nav-cta"><a href="./contact/index.html">Contact</a></li>
-			</div>
-		</div>
-    </nav>
+		<a href="./contact/index.html" class="cta-button nav-cta">Contact</a>
+	</nav>
 
-    <main>
-		<div class="homepage-illustration">
-			<img src="./ressources/images/illustration.png" alt="Data Science Illustration">
-		</div>
-		<div class="content">
-			<h1>VICTOR DE<br>CHAISEMARTIN</h1>
-			<p class="role-subtitle">AI &amp; Data Science Consultant · Sia Partners · Paris</p>
-			<p>Turning Data into Insights</p>
-			<p>One Algorithm at a Time</p>
-			<div class="cta-buttons">
-				<a href="./projects/index.html" class="cta-button">View Projects</a>
-				<a href="./ressources/CV/CV Victor English.pdf" download="CV_Victor.pdf" class="cta-button cta-button-secondary">Download CV</a>
+	<main id="main">
+		<section class="hero" aria-label="Introduction">
+			<canvas id="dots" aria-hidden="true"></canvas>
+			<div class="hero-top">
+				<h1><span class="l1">Victor de</span> <span class="l2">Chaisemartin</span></h1>
+				<div class="hero-role">
+					<p>AI and Data Science Consultant at Sia Partners, based in Paris.</p>
+					<div class="cta-buttons">
+						<a class="cta-button cta-button-lead" href="./projects/index.html">View projects</a>
+						<a class="cta-button" href="./ressources/CV/CV Victor English.pdf" download="CV_Victor.pdf">Download CV</a>
+					</div>
+				</div>
 			</div>
-		</div>
-    </main>
+			<div class="hero-mid">
+				<div>
+					<p class="tagline">Turning data into insights, one algorithm at a time.</p>
+					<p class="caption" id="cap" aria-live="polite">The shape of a day of traffic</p>
+				</div>
+				<div class="tags" role="group" aria-label="Rearrange the data points by project">
+					<button type="button" class="tag c-cyan" data-p="0" aria-pressed="true">Traffic</button>
+					<button type="button" class="tag c-pink" data-p="1" aria-pressed="false">Glucose</button>
+					<button type="button" class="tag c-lilac" data-p="2" aria-pressed="false">Tumours</button>
+					<button type="button" class="tag c-lime" data-p="3" aria-pressed="false">Comments</button>
+				</div>
+			</div>
+			<div class="band" id="band"></div>
+		</section>
 
-    <footer>
-        <p>&copy; 2023–2026 Victor de Chaisemartin. All rights reserved.</p>
-    </footer>
+		<section class="intro wrap">
+			<p>For the past two years I've been building data and AI products across energy, transport and other sectors. I'm driven by two things: keeping up with new technology, and using it to solve real problems.</p>
+		</section>
+
+	<section class="projects-container wrap" id="projects">
+		<h2>Projects</h2>
+		<article class="project c-cyan">
+			<div class="art" data-art="bars"></div>
+			<div>
+				<h3>Traffic forecasting</h3>
+				<p>An XGBoost model predicting hourly traffic on three Paris roads, with weather features and SHAP analysis.</p>
+				<a class="lm-button" href="./projects/Project 1/index.html">See the forecast</a>
+			</div>
+		</article>
+		<article class="project c-pink">
+			<div class="art" data-art="curve"></div>
+			<div>
+				<h3>Diabetes analysis</h3>
+				<p>Four years of my own glucose readings from a FreeStyle Libre sensor, analysed and used to train a predictive model.</p>
+				<a class="lm-button" href="./projects/Project 2/index.html">See my glucose data</a>
+			</div>
+		</article>
+		<article class="project c-lilac">
+			<div class="art" data-art="cells"></div>
+			<div>
+				<h3>Cancer detection</h3>
+				<p>Classifying tumour images from the PCAM dataset with custom CNNs, VGG16 and ResNet.</p>
+				<a class="lm-button" href="./projects/Project 3/index.html">See the classifier</a>
+			</div>
+		</article>
+		<article class="project c-lime">
+			<div class="art" data-art="talk"></div>
+			<div>
+				<h3>Toxic comment classification</h3>
+				<p>A BiLSTM with attention and a 1D CNN that tells toxic comments from harmless ones, with 92% validation accuracy.</p>
+				<a class="lm-button" href="./projects/Project 4/index.html">See how it reads comments</a>
+			</div>
+		</article>
+	</section>
+
+		<section class="path wrap">
+			<div class="path-head">
+				<h2>Work and studies</h2>
+				<p class="key"><span class="k-work">Work</span><span class="k-study">Studies</span></p>
+			</div>
+			<div class="gantt" id="gantt" role="group" aria-label="Timeline, 2020 to today"></div>
+			<ol class="entries" id="entries">
+				<li data-s="2024-09" data-e="now" data-k="work" data-lane="3" data-n="Sia Partners">
+					<h3>Sia Partners</h3><p class="time-period">AI and Data Science Consultant, September 2024 to present</p>
+					<ul><li>AI and data proofs of concept on Databricks for a public transport operator, from supply chain forecasting to LLM-powered agents.</li><li>An electricity consumption forecasting engine for an energy company.</li><li>A feasibility study for controlling home batteries remotely by API.</li></ul></li>
+				<li data-s="2024-01" data-e="2024-06" data-k="work" data-lane="2" data-n="CNRS">
+					<h3>CNRS</h3><p class="time-period">Research Assistant, January to June 2024</p>
+					<ul><li>Built a health and environment database by web scraping, with Python and MongoDB.</li><li>Analysed correlations by country and food category.</li></ul></li>
+				<li data-s="2023-09" data-e="2024-12" data-k="study" data-lane="0" data-n="ESSEC">
+					<h3>ESSEC &amp; CentraleSupélec</h3><p class="time-period">MSc in Data Science and Business Analytics, September 2023 to December 2024</p>
+					<ul><li>Artificial intelligence, business intelligence and strategy, optimisation.</li></ul></li>
+				<li data-s="2023-04" data-e="2023-09" data-k="work" data-lane="2" data-n="SUEZ">
+					<h3>Suez Smart Solutions</h3><p class="time-period">Data Scientist, April to September 2023</p>
+					<ul><li>Built a water flow forecasting model for a dam, with a MAPE of 15%.</li><li>Designed a framework to evaluate pre-processing algorithms.</li></ul></li>
+				<li data-s="2022-09" data-e="2023-01" data-k="study" data-lane="1" data-n="UCI">
+					<h3>University of California, Irvine</h3><p class="time-period">Exchange semester, September 2022 to January 2023</p></li>
+				<li data-s="2022-04" data-e="2022-09" data-k="work" data-lane="2" data-n="EDF">
+					<h3>EDF</h3><p class="time-period">Data Engineer in Flamanville, April to September 2022</p>
+					<ul><li>Built the maintenance programme database for the Flamanville 3 nuclear plant.</li><li>Developed a tool to monitor plant systems in real time.</li></ul></li>
+				<li data-s="2020-09" data-e="2023-08" data-k="study" data-lane="0" data-n="IMT Atlantique">
+					<h3>IMT Atlantique</h3><p class="time-period">Engineering degree in Energy and Data Science, September 2020 to September 2023</p>
+					<ul><li>Data science and machine learning, probability and statistics, performance management.</li></ul></li>
+			</ol>
+		</section>
+
+		<section class="certifications-section split wrap">
+			<h2>Certified in</h2>
+			<ul class="cert-grid">
+				<li class="cert-item"><img src="./ressources/images/certifications/databricks.png" alt=""><span>Databricks Certified ML Professional</span></li>
+				<li class="cert-item"><img src="./ressources/images/certifications/aws-badge.png" alt=""><span>AWS Certified AI Practitioner</span></li>
+				<li class="cert-item"><img src="./ressources/images/certifications/claude.png" alt=""><span>Claude Certified Architect Foundations</span></li>
+			</ul>
+		</section>
+	</main>
+
+	<footer>
+		<div class="footer-in wrap">
+			<div class="footer-text">
+				<h2>Have a problem worth solving?</h2>
+				<p class="footer-pitch">I'm open to new roles in AI and data science, and to project collaborations.</p>
+				<a class="cta-button cta-button-dark" href="./contact/index.html">Contact me</a>
+				<ul class="footer-links">
+					<li><a href="https://linkedin.com/in/victor-de-chaisemartin/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+					<li><a href="https://github.com/victordechaisemartin" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+					<li><a href="./ressources/CV/CV Victor English.pdf" download="CV_Victor.pdf">CV</a></li>
+				</ul>
+				<p class="legal">&copy; 2023–2026 Victor de Chaisemartin. All rights reserved.</p>
+			</div>
+			<img class="portrait" src="./ressources/images/portrait.jpg" alt="Victor de Chaisemartin" width="768" height="768" loading="lazy">
+		</div>
+	</footer>
+	<script src="./ressources/scripts/main.js"></script>
 </body>
 </html>

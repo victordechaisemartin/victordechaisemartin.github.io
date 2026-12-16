@@ -1,268 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toxic Comment Classification — Victor de Chaisemartin</title>
-    <meta name="description" content="NLP project using a BiLSTM with attention and 1D CNN to detect toxic comments across six categories, achieving 92% accuracy.">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Toxic Comment Classification — Victor de Chaisemartin</title>
+	<meta name="description" content="NLP project using a BiLSTM with attention and 1D CNN to tell toxic comments from harmless ones, achieving 92% validation accuracy.">
 	<link rel="icon" href="../../ressources/images/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../../ressources/styles/style.css">
-    <script src="https://kit.fontawesome.com/cb30d04475.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+	<link rel="preload" href="../../ressources/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../../ressources/styles/style.css">
 </head>
-<body>
-    <nav>
-		<div class="logo">
-			<img src="../../ressources/images/Logo.png" alt="Victor's Logo">
-			<span class="portfolio-text">Victor's Portfolio</span>
+<body class="c-lime">
+	<a class="skip" href="#main">Skip to content</a>
+	<nav aria-label="Main">
+		<a class="logo" href="../../index.html" aria-label="Victor de Chaisemartin, home"><img src="../../ressources/images/logo-mark.png" alt="" width="40" height="39"></a>
+		<div class="nav-links">
+			<a href="../../projects/index.html" class="active" aria-current="page">Projects</a>
+			<a href="../../about/index.html">About me</a>
 		</div>
-	   	<div class="nav-container">
-			<div class="social-media-links">
-				<a href="https://github.com/victordechaisemartin" target="_blank" rel="noopener noreferrer">
-					<i class="fab fa-github"></i>
-				</a>
-				<a href="https://linkedin.com/in/victor-de-chaisemartin/" target="_blank" rel="noopener noreferrer">
-					<i class="fab fa-linkedin-in"></i>
-				</a>
-	    	</div>
-        	<div class="nav-links">
-            		<li><a href="../../index.html">Home</a></li>
-            		<li><a href="../index.html" class="active">Projects</a></li>
-					<li><a href="../../about/index.html">About me</a></li>
-                    <li><a href="../../contact/index.html">Contact</a></li>
-       		</div>
+		<a href="../../contact/index.html" class="cta-button nav-cta">Contact</a>
+	</nav>
+
+	<main id="main" class="wrap">
+	<article class="project-content">
+		<header class="page-head">
+			<h1>Toxic comment classification</h1>
+		</header>
+		<div class="project-intro">
+			<div class="art" data-art="talk"></div>
+			<div>
+				<p class="lead">A BiLSTM with attention and a 1D CNN that tells toxic comments from harmless ones, with 92% validation accuracy.</p>
+				<p class="date">20 January 2024</p>
+				<a class="cta-button" href="https://github.com/victordechaisemartin/toxic-comment-classification" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+			</div>
 		</div>
-    </nav>
-    <div class="banner">
-        <img src="../../ressources/images/project4/project4.png" alt="Banner Image">
-    </div>
-    <div class="project-content">
-        <div class="projects-title">
-            <h1>Toxic Comment Classification</h1>
-            <p>20/01/2024</p>
-        </div>
-        <div class="text">
-            <p>Welcome to my Toxic Comment Classification project!</p>
-        </div>
-        <p><br></p>
-        <p>View the full project on <a href="https://github.com/victordechaisemartin/toxic-comment-classification" target="_blank" class="github-link">GitHub</a>.</p>
 
-        <div class="context">
-            <h2>Context</h2>
-            <p>
-                This project aims to create a model that can classify comments from online platforms into various toxicity categories such as toxic, severe toxic, obscene, threat, insult, identity hate, etc... 
-                The purpose of this project is to improve online conversations by filtering out inappropriate comments. <br><br>
-                We will begin by exploring the dataset, performing data preprocessing and visualization, followed by training different machine learning models to classify the toxic comments accurately.
-            </p>
-        </div>
-        <div class="data-analysis">
-            <h2>Data Analysis</h2>
-            <p>
-                The data analysis phase is crucial in understanding the nuances and patterns within the comments. 
-                Through various visualizations, we aim to gain insights into the distribution and nature of toxicity across different categories. 
-                These visualizations help to identify trends and commonalities within the data, providing a solid foundation for the subsequent modeling phase.
-            </p>
-            <!-- Plot 1  -->
-            <div class="plot-item">
-                <figure>
-                    <img src="../../ressources/images/project4/plot1.png" alt="Distribution of Categories">
-                    <figcaption>Fig 1: Distribution of Categories</figcaption>
-                </figure>
-                <p>
-                    The bar chart illustrates the distribution of comments across various categories. 
-                    It is evident that some categories have a higher frequency, indicating a greater number of comments flagged as such. 
-                    This uneven distribution poses challenges in model training due to class imbalance.
-                    A closer look at the 'toxicity' category reveals that it encompasses the majority of comments, suggesting a need for robust filtering mechanisms in online platforms to maintain healthy interactions.
-                </p>
-            </div>
+		<section class="context split">
+			<h2>Context</h2>
+			<div class="split-body">
+				<p>This project aims to create a model that can classify comments from online platforms into various toxicity categories such as toxic, severe toxic, obscene, threat, insult, identity hate, etc... The purpose of this project is to improve online conversations by filtering out inappropriate comments.</p>
+				<p>We will begin by exploring the dataset, performing data preprocessing and visualization, followed by training different machine learning models to classify the toxic comments accurately.</p>
+			</div>
+		</section>
 
-            <div class="plot-item">
-                <figure>
-                    <img src="../../ressources/images/project4/plot2.png" alt="Comment Word Count Distribution">
-                    <figcaption>Fig 2: Comment Word Count Distribution</figcaption>
-                </figure>
-                <p>
-                    This histogram showcases the word count distribution across the comments.
-                    Most comments are brief, but there is a long tail of longer comments which may contain more complex patterns of toxicity.
-                    The distribution's skewness towards shorter comment lengths indicates that toxic content is not always verbose, and even succinct comments can contain harmful material.
-                </p>
-            </div>
+		<section class="data-analysis split">
+			<h2>Data Analysis</h2>
+			<div class="split-body">
+				<p>The data analysis phase is crucial in understanding the nuances and patterns within the comments. Through various visualizations, we aim to gain insights into the distribution and nature of toxicity across different categories. These visualizations help to identify trends and commonalities within the data, providing a solid foundation for the subsequent modeling phase.</p>
+				<!-- Plot 1  -->
+				<div class="plot-item">
+					<figure>
+						<img alt="Distribution of Categories" src="../../ressources/images/project4/plot1.png" loading="lazy">
+						<figcaption>Fig 1: Distribution of Categories</figcaption>
+					</figure>
+					<p>The bar chart illustrates the distribution of comments across various categories. It is evident that some categories have a higher frequency, indicating a greater number of comments flagged as such. This uneven distribution poses challenges in model training due to class imbalance. A closer look at the 'toxicity' category reveals that it encompasses the majority of comments, suggesting a need for robust filtering mechanisms in online platforms to maintain healthy interactions.</p>
+				</div>
+				<div class="plot-item">
+					<figure>
+						<img alt="Comment Word Count Distribution" src="../../ressources/images/project4/plot2.png" loading="lazy">
+						<figcaption>Fig 2: Comment Word Count Distribution</figcaption>
+					</figure>
+					<p>This histogram showcases the word count distribution across the comments. Most comments are brief, but there is a long tail of longer comments which may contain more complex patterns of toxicity. The distribution's skewness towards shorter comment lengths indicates that toxic content is not always verbose, and even succinct comments can contain harmful material.</p>
+				</div>
+				<div class="plot-item">
+					<figure>
+						<img alt="Correlation Matrix" src="../../ressources/images/project4/plot3.png" loading="lazy">
+						<figcaption>Fig 3: Correlation Matrix</figcaption>
+					</figure>
+					<p>The correlation matrix here helps us understand the relationship between different categories of toxicity. Some categories show a higher correlation, suggesting that comments often contain multiple forms of toxicity. Notably, the matrix indicates a significant overlap between 'insult' and 'obscene' comments, which could suggest a commonality in the language used for these types of toxicity.</p>
+				</div>
+				<div class="plot-item">
+					<figure>
+						<img alt="Word Cloud for all Comments" src="../../ressources/images/project4/plot4.png" loading="lazy">
+						<figcaption>Fig 4: Word Cloud for all Comments</figcaption>
+					</figure>
+					<p>This word cloud provides a visual representation of the most frequent words in all toxic comments. The size of each word indicates its frequency, offering insights into common themes and terms used. Dominant words such as 'hate' and 'stupid' in this word cloud underscore the aggressive tone prevalent in toxic comments.</p>
+				</div>
+				<div class="plot-item">
+					<figure>
+						<img alt="Word Cloud for LGBTQ Comments" src="../../ressources/images/project4/plot5.png" loading="lazy">
+						<figcaption>Fig 5: Word Cloud for LGBTQ Comments</figcaption>
+					</figure>
+					<p>Similarly, this word cloud reflects the vocabulary of another category, enabling us to compare the language used across different forms of toxicity. The prevalence of identity-based terms suggests that a significant portion of toxic comments may be targeting specific groups or individuals.</p>
+				</div>
+			</div>
+		</section>
 
-            <div class="plot-item">
-                <figure>
-                    <img src="../../ressources/images/project4/plot3.png" alt="Correlation Matrix">
-                    <figcaption>Fig 3: Correlation Matrix</figcaption>
-                </figure>
-                <p>
-                    The correlation matrix here helps us understand the relationship between different categories of toxicity. 
-                    Some categories show a higher correlation, suggesting that comments often contain multiple forms of toxicity.
-                    Notably, the matrix indicates a significant overlap between 'insult' and 'obscene' comments, which could suggest a commonality in the language used for these types of toxicity.
-                </p>
-            </div>
+		<section class="data-processing split">
+			<h2>Data Processing</h2>
+			<div class="split-body">
+				<p>In the data processing stage, we prepare the raw text data for our machine learning models. The initial step involves converting all text data into strings to ensure consistency. This is essential as our dataset might contain numerical values or dates which we don't want to process as text.</p>
+<pre tabindex="0"><code class="language-python"># Convert text columns to strings
+X['string'] = X['string'].astype(str)
+X_val['string'] = X_val['string'].astype(str)
+X_test['string'] = X_test['string'].astype(str)</code></pre>
+				<p>Once the data is uniformly in string format, we apply a text cleaning function.</p>
+<pre tabindex="0"><code class="language-python"># Define a function to clean the text
+def clean_text(text):
+    # Tokenization and cleaning
+    tokens = word_tokenize(text)
+    tokens = [word for word in tokens if word.isalpha()]
+    stop_words = set(stopwords.words('english'))
+    tokens = [word for word in tokens if not word in stop_words]
+    return tokens
 
-            <div class="plot-item">
-                <figure>
-                    <img src="../../ressources/images/project4/plot4.png" alt="Word Cloud for all Comments">
-                    <figcaption>Fig 4: Word Cloud for all Comments</figcaption>
-                </figure>
-                <p>
-                    This word cloud provides a visual representation of the most frequent words in all toxic comments. 
-                    The size of each word indicates its frequency, offering insights into common themes and terms used.
-                    Dominant words such as 'hate' and 'stupid' in this word cloud underscore the aggressive tone prevalent in toxic comments.
-                </p>
-            </div>
+# Apply cleaning function to the datasets
+X['cleaned_text'] = X['string'].apply(clean_text)
+X_val['cleaned_text'] = X_val['string'].apply(clean_text)
+X_test['cleaned_text'] = X_test['string'].apply(clean_text)</code></pre>
+				<p>This function tokenizes the text, filters out punctuation and stopwords - common words that add noise rather than information to the model.</p>
+<pre tabindex="0"><code class="language-python"># Tokenize the text data
+tokenizer = Tokenizer()
+tokenizer.fit_on_texts(data['cleaned_text'])
+X_train_sequences = tokenizer.texts_to_sequences(data['cleaned_text'])
+X_val_sequences = tokenizer.texts_to_sequences(data_val['cleaned_text'])
+X_test_sequences = tokenizer.texts_to_sequences(X_test['cleaned_text'])
 
-            <div class="plot-item">
-                <figure>
-                    <img src="../../ressources/images/project4/plot5.png" alt="Word Cloud for LGBTQ Comments">
-                    <figcaption>Fig 5: Word Cloud for LGBTQ Comments</figcaption>
-                </figure>
-                <p>
-                    Similarly, this word cloud reflects the vocabulary of another category, enabling us to compare the language used across different forms of toxicity.
-                    The prevalence of identity-based terms suggests that a significant portion of toxic comments may be targeting specific groups or individuals.
-                </p>
-            </div>
-        </div>
-        <div class="data-processing">
-            <h2>Data Processing</h2>
-            <p>
-                In the data processing stage, we prepare the raw text data for our machine learning models. 
-                The initial step involves converting all text data into strings to ensure consistency. 
-                This is essential as our dataset might contain numerical values or dates which we don't want to process as text.                 
-            </p>
-            <pre><code class="language-python">
-    # Convert text columns to strings
-    X['string'] = X['string'].astype(str)
-    X_val['string'] = X_val['string'].astype(str)
-    X_test['string'] = X_test['string'].astype(str)
-            </code></pre>
+# Padding the sequences
+X_train_padded = pad_sequences(X_train_sequences, maxlen=100, padding='post', truncating='post')
+X_val_padded = pad_sequences(X_val_sequences, maxlen=100, padding='post', truncating='post')
+X_test_padded = pad_sequences(X_test_sequences, maxlen=100, padding='post', truncating='post')</code></pre>
+				<p>After cleaning, we tokenize the text using a tokenizer fitted on the cleaned text, which converts words into numeric sequences that the model can interpret. Lastly, we pad these sequences to a fixed length to ensure uniform input size for our neural network, using post-padding to handle sequences shorter than our fixed length.</p>
+				<p>By applying these preprocessing steps, we transform the raw text into a format that a neural network can work with, enabling the model to focus on the most meaningful aspects of the text data. This is a critical phase that often determines the performance of the model as it learns to distinguish between different categories of comments based on their textual content.</p>
+			</div>
+		</section>
 
-            <p>
-                Once the data is uniformly in string format, we apply a text cleaning function.
-            </p>
+		<section class="data-modelling split">
+			<h2>Data Modelling</h2>
+			<div class="split-body">
+				<p>Data modeling is a pivotal phase where we construct a model capable of understanding patterns in the text to classify comments effectively. In this project, we've built a neural network that leverages an embedding layer, bidirectional LSTM with attention, a convolutional layer, and dense layers to process the text data.</p>
+				<p>The <strong>embedding layer</strong> transforms the input sequence into dense vectors of fixed size which are more suitable for a neural network. Next, we use a <strong>bidirectional LSTM</strong> to process the sequence data from both directions, providing additional context to the network. We enhance this further with an <strong>attention mechanism</strong> that allows the model to focus on the most relevant parts of the input sequence for classification. A <strong>1D convolutional layer</strong> follows, which can pick up on local patterns across the sequence. After that, we apply a <strong>GlobalMaxPooling1D layer</strong> to reduce the dimensionality of the output from the convolutional layer. Finally, the <strong>dense layers</strong> serve as a fully connected neural network to classify the input into the toxic or non-toxic category.</p>
+				<p>This approach aims to capture the intricacies of language used in toxic comments, which can be subtle and context-dependent. By combining LSTM with attention and convolutional layers, we get the benefits of both sequential and hierarchical feature extraction.</p>
+<pre tabindex="0"><code class="language-python"># Model definition
+input_layer = Input(shape=(100,))
+embedding_layer = Embedding(emb_len, 128)(input_layer)
+lstm_layer = Bidirectional(LSTM(128, return_sequences=True, dropout=0.2, recurrent_dropout=0.3))(embedding_layer)
+attention = Attention()([lstm_layer, lstm_layer])
+conv1d_layer = Conv1D(64, kernel_size=3, activation='relu')(attention)
+global_max_pooling_layer = GlobalMaxPooling1D()(conv1d_layer)
+dense_layer_1 = Dense(128, activation='relu')(global_max_pooling_layer)
+output_layer = Dense(1, activation='sigmoid')(dense_layer_1)
+cnn_att = Model(inputs=input_layer, outputs=output_layer)
 
-            <pre><code class="language-python">
-    # Define a function to clean the text
-    def clean_text(text):
-        # Tokenization and cleaning
-        tokens = word_tokenize(text)
-        tokens = [word for word in tokens if word.isalpha()]
-        stop_words = set(stopwords.words('english'))
-        tokens = [word for word in tokens if not word in stop_words]
-        return tokens
-    
-    # Apply cleaning function to the datasets
-    X['cleaned_text'] = X['string'].apply(clean_text)
-    X_val['cleaned_text'] = X_val['string'].apply(clean_text)
-    X_test['cleaned_text'] = X_test['string'].apply(clean_text)
-            </code></pre>
+# Model compilation
+cnn_att.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
 
-            <p>
-                This function tokenizes the text, filters out punctuation and stopwords - common words that add noise rather than information to the model.
-            </p>
+# Model training
+history = cnn_att.fit(
+    X_train_padded, y_train,
+    batch_size=128,
+    epochs=2,
+    validation_data=(X_val_padded, y_val),
+    callbacks=[model_checkpoint_callback, early_stop]
+)</code></pre>
+			</div>
+		</section>
 
-            <pre><code class="language-python">
-    # Tokenize the text data
-    tokenizer = Tokenizer()
-    tokenizer.fit_on_texts(data['cleaned_text'])
-    X_train_sequences = tokenizer.texts_to_sequences(data['cleaned_text'])
-    X_val_sequences = tokenizer.texts_to_sequences(data_val['cleaned_text'])
-    X_test_sequences = tokenizer.texts_to_sequences(X_test['cleaned_text'])
-    
-    # Padding the sequences
-    X_train_padded = pad_sequences(X_train_sequences, maxlen=100, padding='post', truncating='post')
-    X_val_padded = pad_sequences(X_val_sequences, maxlen=100, padding='post', truncating='post')
-    X_test_padded = pad_sequences(X_test_sequences, maxlen=100, padding='post', truncating='post')
-            </code></pre>
+		<section class="results split">
+			<h2>Conclusion</h2>
+			<div class="split-body">
+				<p>Upon training the model, we observed that it achieved a training accuracy of approximately 92.72% and a validation accuracy of 92.03% after two epochs. While these figures are promising, the slight drop in validation accuracy could suggest the beginning of overfitting. To combat this and improve the model's generalization capability, we could explore several strategies such as increasing the dropout rate, adding regularization methods, or even augmenting the training data. Moreover, experimenting with different architectures or tuning hyperparameters using techniques such as grid search could yield better results. Finally, since deep learning models often require a lot of data to perform well, gathering more data could also be a beneficial step.</p>
+			</div>
+		</section>
 
-            <p>
-                After cleaning, we tokenize the text using a tokenizer fitted on the cleaned text, which converts words into numeric sequences that the model can interpret. 
-                Lastly, we pad these sequences to a fixed length to ensure uniform input size for our neural network, using post-padding to handle sequences shorter than our fixed length.<br><br>
-                By applying these preprocessing steps, we transform the raw text into a format that a neural network can work with, enabling the model to focus on the most meaningful aspects of the text data. 
-                This is a critical phase that often determines the performance of the model as it learns to distinguish between different categories of comments based on their textual content.
-            </p>
-        </div>
+	</article>
 
-        <div class="data-modelling">
-            <h2>Data Modelling</h2>
-            <p>
-                Data modeling is a pivotal phase where we construct a model capable of understanding patterns in the text to classify comments effectively. 
-                In this project, we've built a neural network that leverages an embedding layer, bidirectional LSTM with attention, a convolutional layer, and dense layers to process the text data.<br><br>
-                The <strong>embedding layer</strong> transforms the input sequence into dense vectors of fixed size which are more suitable for a neural network. 
-                Next, we use a <strong>bidirectional LSTM</strong> to process the sequence data from both directions, providing additional context to the network. 
-                We enhance this further with an <strong>attention mechanism</strong> that allows the model to focus on the most relevant parts of the input sequence for classification. 
-                A <strong>1D convolutional layer</strong> follows, which can pick up on local patterns across the sequence. 
-                After that, we apply a <strong>GlobalMaxPooling1D layer</strong> to reduce the dimensionality of the output from the convolutional layer. 
-                Finally, the <strong>dense layers</strong> serve as a fully connected neural network to classify the input into the toxic or non-toxic category.<br><br>
-                This approach aims to capture the intricacies of language used in toxic comments, which can be subtle and context-dependent. 
-                By combining LSTM with attention and convolutional layers, we get the benefits of both sequential and hierarchical feature extraction.
-            </p>
-            <pre><code class="language-python">
-    # Model definition
-    input_layer = Input(shape=(100,))
-    embedding_layer = Embedding(emb_len, 128)(input_layer)
-    lstm_layer = Bidirectional(LSTM(128, return_sequences=True, dropout=0.2, recurrent_dropout=0.3))(embedding_layer)
-    attention = Attention()([lstm_layer, lstm_layer])
-    conv1d_layer = Conv1D(64, kernel_size=3, activation='relu')(attention)
-    global_max_pooling_layer = GlobalMaxPooling1D()(conv1d_layer)
-    dense_layer_1 = Dense(128, activation='relu')(global_max_pooling_layer)
-    output_layer = Dense(1, activation='sigmoid')(dense_layer_1)
-    cnn_att = Model(inputs=input_layer, outputs=output_layer)
+	<section class="related-projects">
+		<h2>Read next</h2>
+		<div class="project-list">
+			<div class="project-card c-cyan">
+				<a href="../Project 1/index.html">
+					<div class="art" data-art="bars"></div>
+					<div class="project-info">
+						<h3>Traffic forecasting</h3>
+						<p>10 December 2023</p>
+					</div>
+				</a>
+			</div>
+			<div class="project-card c-lilac">
+				<a href="../Project 3/index.html">
+					<div class="art" data-art="cells"></div>
+					<div class="project-info">
+						<h3>Cancer detection</h3>
+						<p>20 January 2024</p>
+					</div>
+				</a>
+			</div>
+		</div>
+	</section>
+	</main>
 
-    # Model compilation
-    cnn_att.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
-
-    # Model training
-    history = cnn_att.fit(
-        X_train_padded, y_train,
-        batch_size=128,
-        epochs=2,
-        validation_data=(X_val_padded, y_val),
-        callbacks=[model_checkpoint_callback, early_stop]
-    )
-            </code></pre>  
-        </div>
-        <div class="results">
-            <h2>Conclusion</h2>
-            <p>
-                Upon training the model, we observed that it achieved a training accuracy of approximately 92.72% and a validation accuracy of 92.03% after two epochs. 
-                While these figures are promising, the slight drop in validation accuracy could suggest the beginning of overfitting. 
-                To combat this and improve the model's generalization capability, we could explore several strategies such as increasing the dropout rate, adding regularization methods, or even augmenting the training data. 
-                Moreover, experimenting with different architectures or tuning hyperparameters using techniques such as grid search could yield better results. 
-                Finally, since deep learning models often require a lot of data to perform well, gathering more data could also be a beneficial step.
-            </p>
-        </div>
-    </div>
-    <div class="related-projects">
-        <h2>Read Next</h2>
-        <div class="project-list">
-
-            <!-- Project 1 -->
-            <div class="project-card">
-                <a href="../Project 1/index.html">
-                    <img src="../../ressources/images/project1/project1.png" alt="Traffic Forecasting">
-                    <div class="project-info">
-                        <h3>Traffic Forecasting</h3>
-                        <p>10/12/2023</p>
-                    </div>
-                </a>
-            </div>
-    
-            <!-- Project 3 -->
-            <div class="project-card">
-                <a href="../Project 3/index.html">
-                    <img src="../../ressources/images/project3/project3.png" alt="Tumor Detection">
-                    <div class="project-info">
-                        <h3>Tumor Detection</h3>
-                        <p>20/01/2024</p>
-                    </div>
-                </a>
-            </div>    
-        </div>
-    </div>
-    <footer>
-        <p>&copy; 2023–2026 Victor de Chaisemartin. All rights reserved.</p>
-    </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+	<footer>
+		<div class="footer-in wrap">
+			<div class="footer-text">
+				<h2>Have a problem worth solving?</h2>
+				<p class="footer-pitch">I'm open to new roles in AI and data science, and to project collaborations.</p>
+				<a class="cta-button cta-button-dark" href="../../contact/index.html">Contact me</a>
+				<ul class="footer-links">
+					<li><a href="https://linkedin.com/in/victor-de-chaisemartin/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+					<li><a href="https://github.com/victordechaisemartin" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+					<li><a href="../../ressources/CV/CV Victor English.pdf" download="CV_Victor.pdf">CV</a></li>
+				</ul>
+				<p class="legal">&copy; 2023–2026 Victor de Chaisemartin. All rights reserved.</p>
+			</div>
+			<img class="portrait" src="../../ressources/images/portrait.jpg" alt="Victor de Chaisemartin" width="768" height="768" loading="lazy">
+		</div>
+	</footer>
+	<script src="../../ressources/scripts/main.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-python.min.js"></script>
 </body>
 </html>

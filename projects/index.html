@@ -6,69 +6,76 @@
 	<title>Projects — Victor de Chaisemartin</title>
 	<meta name="description" content="Data science and machine learning projects by Victor de Chaisemartin — traffic forecasting, cancer detection, NLP, and more.">
 	<link rel="icon" href="../ressources/images/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../ressources/styles/style.css">
-    <script src="https://kit.fontawesome.com/cb30d04475.js" crossorigin="anonymous"></script>
+	<link rel="preload" href="../ressources/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../ressources/styles/style.css">
 </head>
 <body>
-	<nav>
-        <div class="logo">
-	    	<img src="../ressources/images/Logo.png" alt="Victor's Logo">
-	    	<span class="portfolio-text">Victor's Portfolio</span>
+	<a class="skip" href="#main">Skip to content</a>
+	<nav aria-label="Main">
+		<a class="logo" href="../index.html" aria-label="Victor de Chaisemartin, home"><img src="../ressources/images/logo-mark.png" alt="" width="40" height="39"></a>
+		<div class="nav-links">
+			<a href="../projects/index.html" class="active" aria-current="page">Projects</a>
+			<a href="../about/index.html">About me</a>
 		</div>
-		<div class="nav-container">
-			<div class="social-media-links">
-				<a href="https://github.com/victordechaisemartin" target="_blank" rel="noopener noreferrer">
-						<i class="fab fa-github"></i>
-				</a>
-				<a href="https://linkedin.com/in/victor-de-chaisemartin/" target="_blank" rel="noopener noreferrer">
-					<i class="fab fa-linkedin-in"></i>
-				</a>
+		<a href="../contact/index.html" class="cta-button nav-cta">Contact</a>
+	</nav>
+
+	<main id="main" class="wrap">
+		<header class="page-head">
+			<h1>Projects</h1>
+		</header>
+		<div class="projects-container">
+		<article class="project c-cyan">
+			<div class="art" data-art="bars"></div>
+			<div>
+				<h2>Traffic forecasting</h2>
+				<p>An XGBoost model predicting hourly traffic on three Paris roads, with weather features and SHAP analysis.</p>
+				<a class="lm-button" href="./Project 1/index.html">See the forecast</a>
 			</div>
-			<div class="nav-links">
-					<li><a href="../index.html">Home</a></li>
-					<li><a href="./index.html" class="active">Projects</a></li>
-					<li><a href="../about/index.html">About me</a></li>
-					<li class="nav-cta"><a href="../contact/index.html">Contact</a></li>
+		</article>
+		<article class="project c-pink">
+			<div class="art" data-art="curve"></div>
+			<div>
+				<h2>Diabetes analysis</h2>
+				<p>Four years of my own glucose readings from a FreeStyle Libre sensor, analysed and used to train a predictive model.</p>
+				<a class="lm-button" href="./Project 2/index.html">See my glucose data</a>
 			</div>
+		</article>
+		<article class="project c-lilac">
+			<div class="art" data-art="cells"></div>
+			<div>
+				<h2>Cancer detection</h2>
+				<p>Classifying tumour images from the PCAM dataset with custom CNNs, VGG16 and ResNet.</p>
+				<a class="lm-button" href="./Project 3/index.html">See the classifier</a>
+			</div>
+		</article>
+		<article class="project c-lime">
+			<div class="art" data-art="talk"></div>
+			<div>
+				<h2>Toxic comment classification</h2>
+				<p>A BiLSTM with attention and a 1D CNN that tells toxic comments from harmless ones, with 92% validation accuracy.</p>
+				<a class="lm-button" href="./Project 4/index.html">See how it reads comments</a>
+			</div>
+		</article>
 		</div>
-    </nav>
-	<div class="projects-container">
-		<h1>Projects</h1>
-		<div class="row">
-				<div class="project">
-					<img src="../ressources/images/project1/project1.png" alt="Project 1">
-					<h2>Traffic Forecasting</h2>
-					<p>XGBoost model predicting hourly traffic on three Paris roads, with SHAP analysis and weather features.</p>
-					<span class="domain-badge">Time Series</span>
-					<a href="./Project 1/index.html" class="lm-button">Learn More</a>
-				</div>
-				<div class="project">
-					<img src="../ressources/images/project2/project2.png" alt="Project 2">
-					<h2>Diabetes Analysis</h2>
-					<p>Analysing four years of personal glucose data and training a predictive model using my own FreeStyle Libre readings.</p>
-					<span class="domain-badge badge-healthcare">Healthcare</span>
-					<a href="./Project 2/index.html" class="lm-button">Learn More</a>
-				</div>
-		</div>
-		<div class="row">
-			<div class="project">
-				<img src="../ressources/images/project3/project3.png" alt="Project 3">
-				<h2>Cancer Detection</h2>
-				<p>Classifying tumour images from the PCAM dataset using custom CNNs, VGG16 and ResNet architectures.</p>
-				<span class="domain-badge badge-cv">Computer Vision</span>
-				<a href="./Project 3/index.html" class="lm-button">Learn more</a>
-			</div>
-			<div class="project">
-				<img src="../ressources/images/project4/project4.png" alt="Project 4">
-				<h2>Toxic Comment Classification</h2>
-				<p>BiLSTM with attention and 1D CNN to classify toxic comments across six categories, achieving 92% accuracy.</p>
-				<span class="domain-badge badge-nlp">NLP</span>
-				<a href="./Project 4/index.html" class="lm-button">Learn more</a>
-			</div>
-		</div>
-	</div>
+	</main>
+
 	<footer>
-        <p>&copy; 2023–2026 Victor de Chaisemartin. All rights reserved.</p>
-    </footer>
+		<div class="footer-in wrap">
+			<div class="footer-text">
+				<h2>Have a problem worth solving?</h2>
+				<p class="footer-pitch">I'm open to new roles in AI and data science, and to project collaborations.</p>
+				<a class="cta-button cta-button-dark" href="../contact/index.html">Contact me</a>
+				<ul class="footer-links">
+					<li><a href="https://linkedin.com/in/victor-de-chaisemartin/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+					<li><a href="https://github.com/victordechaisemartin" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+					<li><a href="../ressources/CV/CV Victor English.pdf" download="CV_Victor.pdf">CV</a></li>
+				</ul>
+				<p class="legal">&copy; 2023–2026 Victor de Chaisemartin. All rights reserved.</p>
+			</div>
+			<img class="portrait" src="../ressources/images/portrait.jpg" alt="Victor de Chaisemartin" width="768" height="768" loading="lazy">
+		</div>
+	</footer>
+	<script src="../ressources/scripts/main.js"></script>
 </body>
 </html>

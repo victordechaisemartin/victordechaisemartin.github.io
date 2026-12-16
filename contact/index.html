@@ -1,61 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact — Victor de Chaisemartin</title>
-    <meta name="description" content="Get in touch with Victor de Chaisemartin — open to new roles in AI and data science, and project collaborations.">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contact — Victor de Chaisemartin</title>
+	<meta name="description" content="Get in touch with Victor de Chaisemartin — open to new roles in AI and data science, and project collaborations.">
 	<link rel="icon" href="../ressources/images/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="../ressources/styles/style.css">
-    <script src="https://kit.fontawesome.com/cb30d04475.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+	<link rel="preload" href="../ressources/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../ressources/styles/style.css">
+	<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
-<body>
-    <nav>
-        <div class="logo">
-	    	<img src="../ressources/images/Logo.png" alt="Victor's Logo">
-	    	<span class="portfolio-text">Victor's Portfolio</span>
+<body class="page-contact">
+	<a class="skip" href="#main">Skip to content</a>
+	<nav aria-label="Main">
+		<a class="logo" href="../index.html" aria-label="Victor de Chaisemartin, home"><img src="../ressources/images/logo-mark.png" alt="" width="40" height="39"></a>
+		<div class="nav-links">
+			<a href="../projects/index.html">Projects</a>
+			<a href="../about/index.html">About me</a>
 		</div>
-		<div class="nav-container">
-			<div class="social-media-links">
-				<a href="https://github.com/victordechaisemartin" target="_blank" rel="noopener noreferrer">
-						<i class="fab fa-github"></i>
-				</a>
-				<a href="https://linkedin.com/in/victor-de-chaisemartin/" target="_blank" rel="noopener noreferrer">
-					<i class="fab fa-linkedin-in"></i>
-				</a>
-			</div>
-			<div class="nav-links">
-					<li><a href="../index.html">Home</a></li>
-					<li><a href="../projects/index.html">Projects</a></li>
-					<li><a href="../about/index.html">About me</a></li>
-					<li class="nav-cta"><a href="./index.html" class="active">Contact</a></li>
-			</div>
+		<a href="../contact/index.html" class="cta-button nav-cta active" aria-current="page">Contact</a>
+	</nav>
+
+	<main id="main">
+	<section id="contact" class="wrap">
+		<div>
+			<h1>Contact me</h1>
+			<p class="contact-intro">I'm open to new roles in AI and data science, and to project collaborations. Whether you're a recruiter, a fellow data scientist, or someone with a problem worth solving — feel free to reach out.</p>
 		</div>
-    </nav>
+		<div>
+			<form id="contact-form">
+				<label for="name">Name</label>
+				<input type="text" id="name" name="name" autocomplete="name" required>
 
-    <section id="contact">
-        <h1>Contact Me</h1>
-        <p class="contact-intro">I'm open to new roles in AI and data science, and to project collaborations. Whether you're a recruiter, a fellow data scientist, or someone with a problem worth solving — feel free to reach out.</p>
-        <form id="contact-form">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required>
-            
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
-            
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
-            
-            <button type="button" id="send-mail" class="cta-button">Send Message</button>
-        </form>
-        <p id="form-status"></p>
-    </section>       
+				<label for="email">Email</label>
+				<input type="email" id="email" name="email" autocomplete="email" required>
 
-    <footer>
-        <p>&copy; 2023–2026 Victor de Chaisemartin. All rights reserved.</p>
-    </footer>
+				<label for="message">Message</label>
+				<textarea id="message" name="message" required></textarea>
 
+				<button type="button" id="send-mail" class="cta-button cta-button-lead">Send message</button>
+			</form>
+			<p id="form-status" role="status"></p>
+		</div>
+	</section>
+	</main>
+
+	<footer>
+		<div class="footer-in wrap">
+			<div class="footer-text">
+				<h2>Have a problem worth solving?</h2>
+				<p class="footer-pitch">I'm open to new roles in AI and data science, and to project collaborations.</p>
+				<a class="cta-button cta-button-dark" href="../contact/index.html">Contact me</a>
+				<ul class="footer-links">
+					<li><a href="https://linkedin.com/in/victor-de-chaisemartin/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+					<li><a href="https://github.com/victordechaisemartin" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+					<li><a href="../ressources/CV/CV Victor English.pdf" download="CV_Victor.pdf">CV</a></li>
+				</ul>
+				<p class="legal">&copy; 2023–2026 Victor de Chaisemartin. All rights reserved.</p>
+			</div>
+			<img class="portrait" src="../ressources/images/portrait.jpg" alt="Victor de Chaisemartin" width="768" height="768" loading="lazy">
+		</div>
+	</footer>
+	<script src="../ressources/scripts/main.js"></script>
     <script>
         emailjs.init('abc123');
         document.getElementById('send-mail').addEventListener('click', function() {
