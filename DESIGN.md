@@ -19,6 +19,7 @@ cards, filled buttons, AI-generated banner images.
 | `--soft` | `#b5b3a0` | Dates, captions, inactive nav links |
 | `--line` | `#42433d` | 1px dividers |
 | `--orange` | `#ff8709` | Jobs, on the timeline and the about page |
+| `--lilac` | `#9d95ff` | School names on the about page (also cancer detection, below) |
 
 Each project owns one colour, set with a class that defines `--accent`:
 
@@ -46,7 +47,7 @@ No justified text, no all-caps labels.
   back in the project colours. The browser tab icons (`favicon.svg`, `favicon.ico`,
   `apple-touch-icon.png`) use the same V on black.
 - **Top bar:** the only navigation. Projects, About me and Contact in bold cream text, with
-  the current page underlined. No pill, no grey.
+  the current page underlined in cream. No pill, no grey.
 - **Home opening:** role, tagline and one button (Download CV) under the name; the dots and
   their buttons on the right, with a link to the selected project. Don't repeat the top bar.
 - **Project row** (`.project`): artwork left, name in the project colour, one large sentence,
