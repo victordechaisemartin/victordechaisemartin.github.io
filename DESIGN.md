@@ -44,8 +44,9 @@ No justified text, no all-caps labels.
   default, `.lm-button` in project rows, `.cta-button-lead` (gradient outline) for the one
   main action on a page, `.cta-button-dark` on cream.
 - **Logo:** nine cream dots in a V, no box around it. On hover the dots scatter and settle
-  back in the project colours. The browser tab icons (`favicon.svg`, `favicon.ico`,
-  `apple-touch-icon.png`) use the same V on black.
+  back in the project colours. This is for the top bar only.
+- **Tab icon:** a bold black V on a lilac square, like the title labels (`icon-v.svg`,
+  `icon-v.ico`, `icon-v-180.png`). If it changes, use new file names: Safari keeps old icons.
 - **Top bar:** the only navigation. Projects, About me and Contact in bold cream text, with
   the current page underlined in cream. No pill, no grey.
 - **Home opening:** role, tagline and one button (Download CV) under the name; the dots and
