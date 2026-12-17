@@ -68,8 +68,11 @@ No justified text, no all-caps labels.
 Built in `main.js` and `style.css` without a library, in the spirit of gsap.com.
 
 - **Name (home):** letters rise out of hidden slots. Then one letter at a time plays: "i" flips
-  into a "!", "t" is swapped for a project shape, "o" jumps, "s" and "e" spin. Lively for one
+  into a "!", "t" drops out of sight and pops back a second later, "o" jumps, "s" and "e" spin. Lively for one
   round, then a move every few seconds, and on hover. It stops when the name is off screen.
+- **Introduction (home):** when the sentence comes into view, marked words light up in lime; one
+  group sends out a looping line that ends in a ring of dots, one flips, one jumps. To choose
+  the words, wrap them in `<span data-fx="line|glow|flip|jump">`, each name used once.
 - **Dots (home):** settle from noise into a pattern, and react to the pointer.
 - **On scroll, once:** project artwork draws itself, certification badges slide into their slots
   from different sides, and the coloured titles on the about page pop in.

@@ -211,7 +211,6 @@ nav::before {
 .ch { position: relative; display: inline-block; }
 .ch.slot { clip-path: inset(-0.06em -0.08em 0.055em); }
 .gl { display: inline-block; transform-origin: 50% 49%; }
-.ch svg { position: absolute; left: -7%; top: 0.06em; width: 114%; height: 0.75em; max-width: none; opacity: 0; }
 
 .hero-mid {
 	display: flex;
@@ -254,12 +253,18 @@ nav::before {
 
 .intro { padding-block: clamp(110px, 15vw, 210px); }
 .intro p {
+	position: relative;
 	max-width: 23em;
 	font-size: clamp(28px, 3.9vw, 58px);
 	line-height: 1.14;
 	letter-spacing: -0.025em;
 	text-wrap: pretty;
 }
+
+/* Marked words are split into letters by main.js when the sentence comes into view */
+.word { display: inline-block; white-space: nowrap; }
+.lt { display: inline-block; }
+.burst { position: absolute; height: auto; max-width: none; overflow: visible; pointer-events: none; }
 
 /* PROJECT ROWS (home and projects page) -------------------------------------- */
 .projects-container > h2 { margin-bottom: 12px; }
