@@ -81,6 +81,7 @@ h2 {
 }
 
 .skip { position: absolute; left: -999px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus {
 	left: 16px;
 	top: 16px;
@@ -201,7 +202,16 @@ nav::before {
 	line-height: 0.88;
 	padding-bottom: 0.1em;
 }
-.hero h1 span { display: block; margin-left: -0.02em; }
+.hero h1 .l1, .hero h1 .l2 { display: block; margin-left: -0.02em; white-space: nowrap; }
+
+/* The name is split into letters by main.js. Each letter sits in a slot that can
+   hide it, so letters rise into place and swap with a shape. */
+.anim .hero h1:not(.ready) { visibility: hidden; animation: show 0s 3s forwards; }
+@keyframes show { to { visibility: visible; } }
+.ch { position: relative; display: inline-block; }
+.ch.slot { clip-path: inset(-0.06em -0.08em 0.055em); }
+.gl { display: inline-block; transform-origin: 50% 49%; }
+.ch svg { position: absolute; left: -7%; top: 0.06em; width: 114%; height: 0.75em; max-width: none; opacity: 0; }
 
 .hero-mid {
 	display: flex;
@@ -312,6 +322,23 @@ nav::before {
 	line-height: 1.02;
 }
 
+/* Section titles on the about page: black text on a block of colour */
+.label {
+	display: inline-block;
+	padding: 0.17em 0.23em 0.2em;
+	border-radius: 0.1em;
+	background: var(--label);
+	color: var(--black);
+	line-height: 1;
+	white-space: nowrap;
+}
+.label-orange { --label: var(--orange); }
+.label-lilac { --label: var(--lilac); }
+.label-cyan { --label: var(--cyan); }
+.label-lime { --label: var(--lime); }
+.js .label { transform-origin: 0 100%; transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1), opacity 0.2s; }
+.js .label:not(.on) { transform: translateY(0.7em) rotate(-9deg) scale(0.8); opacity: 0; }
+
 /* HOME: TIMELINE ----------------------------------------------------------------- */
 .path { padding-top: clamp(90px, 11vw, 160px); }
 .path-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
@@ -356,7 +383,17 @@ nav::before {
 /* CERTIFICATIONS ----------------------------------------------------------------- */
 .certifications-section.wrap { padding-block: clamp(70px, 8vw, 120px) clamp(100px, 12vw, 180px); border-top: 0; }
 .cert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.cert-item img { width: auto; height: 84px; margin-bottom: 16px; object-fit: contain; }
+.cert-slot { width: fit-content; margin-bottom: 16px; overflow: hidden; }
+.cert-item img { width: auto; height: 84px; object-fit: contain; }
+
+/* Badges slide into their slots, each from its own side, one after the other */
+.js .cert-item img { transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1); transition-delay: var(--wait, 0s); }
+.js .cert-item span { transition: opacity 0.5s; transition-delay: calc(var(--wait, 0s) + 0.35s); }
+.js .cert-item:nth-child(1) { --from: translateX(-102%); }
+.js .cert-item:nth-child(2) { --from: translateY(102%); --wait: 0.25s; }
+.js .cert-item:nth-child(3) { --from: translateX(102%); --wait: 0.5s; }
+.js .cert-grid:not(.on) img { transform: var(--from); }
+.js .cert-grid:not(.on) span { opacity: 0; }
 .cert-item span { display: block; max-width: 11em; font-size: 16px; line-height: 1.25; }
 
 /* ABOUT ----------------------------------------------------------------- */
@@ -542,4 +579,5 @@ footer :focus-visible, .about-section :focus-visible { outline-color: var(--blac
 
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { transition: none !important; animation: none !important; }
+	.anim .hero h1 { visibility: visible !important; }
 }

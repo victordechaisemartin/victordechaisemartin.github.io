@@ -54,6 +54,9 @@ No justified text, no all-caps labels.
   one button. No cards, no boxes.
 - **Artwork:** an empty `<div class="art" data-art="bars|curve|cells|talk">`, drawn by
   `main.js`. A new project needs a new drawing there and a colour class.
+- **Title label** (`.label`): section titles on the about page, black text on a block of
+  colour that matches the names beside it: orange for jobs, lilac for schools, cyan for skills,
+  lime for certifications.
 - **Split section** (`.split`): heading on the left, stays in view while the content scrolls.
 - **Timeline:** built by `main.js` from the `#entries` list in `index.html`. To add a job,
   add an `<li>` with its dates; don't edit the script.
@@ -62,9 +65,17 @@ No justified text, no all-caps labels.
 
 ## Motion
 
-One big moment: the dots on the home page. The artwork draws itself once when it comes into
-view. Everything else only reacts to the visitor. No fade-in on sections. Respect
-`prefers-reduced-motion`.
+Built in `main.js` and `style.css` without a library, in the spirit of gsap.com.
+
+- **Name (home):** letters rise out of hidden slots. Then one letter at a time plays: "i" flips
+  into a "!", "t" is swapped for a project shape, "o" jumps, "s" and "e" spin. Lively for one
+  round, then a move every few seconds, and on hover. It stops when the name is off screen.
+- **Dots (home):** settle from noise into a pattern, and react to the pointer.
+- **On scroll, once:** project artwork draws itself, certification badges slide into their slots
+  from different sides, and the coloured titles on the about page pop in.
+
+Nothing else moves by itself, and ordinary sections don't fade in. Respect
+`prefers-reduced-motion`: everything is then simply in place.
 
 ## Layout
 

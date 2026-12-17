@@ -1,7 +1,9 @@
 /* Portfolio interactions. No libraries.
    1. Project illustrations (any element with data-art)
    2. Home hero: dots that settle from noise into a pattern
-   3. Home timeline built from the #entries list */
+   3. Home timeline built from the #entries list
+   4. Certification badges and about page titles that arrive on scroll
+   5. Home hero: the letters of the name */
 (function(){
 var d=document,root=d.documentElement;root.classList.add('js');
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,5 +83,67 @@ li.slice().reverse().forEach(function(l){var b=d.createElement('button'),s=yr(l.
  b.className='blk '+l.dataset.k+(e-s<.6?' tight':'');b.style.left=pc(s);b.style.width='calc('+((e-s)/(Z-A)*100).toFixed(3)+'% - 5px)';b.style.top=(46+l.dataset.lane*86)+'px';b.textContent=l.dataset.n;
  b.setAttribute('aria-pressed',l===li[0]);b.addEventListener('click',function(){[].forEach.call(g.querySelectorAll('.blk'),function(x){x.setAttribute('aria-pressed',x===b)});li.forEach(function(x){x.classList.toggle('on',x===l)})});g.appendChild(b)});
 li[0].classList.add('on');
+})();
+
+/* ---------- badges and titles arrive on scroll ---------- */
+var late=[].slice.call(d.querySelectorAll('.cert-grid,.label'));
+if(still||!('IntersectionObserver' in window))late.forEach(function(e){e.classList.add('on')});
+else{var lo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');lo.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.2});late.forEach(function(e){lo.observe(e)})}
+
+/* ---------- the letters of the name ---------- */
+var h1=d.querySelector('.hero h1');
+if(h1)(function(){
+if(still||!h1.animate){h1.classList.add('ready');return}
+var SPRING='cubic-bezier(.3,1.6,.5,1)',OUT='cubic-bezier(.2,.9,.25,1)',IN='cubic-bezier(.6,0,.9,.4)';
+var SHAPES=[
+ '<rect x="1" y="40" width="10" height="35" rx="5" fill="#7df9ff"/><rect x="14" y="6" width="10" height="69" rx="5" fill="#7df9ff"/><rect x="27" y="24" width="10" height="51" rx="5" fill="#7df9ff"/>',
+ '<path d="M9 8C34 12 34 24 19 30S4 46 19 50 34 62 11 68" fill="none" stroke="url(#gn)" stroke-width="13" stroke-linecap="round"/><linearGradient id="gn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="75"><stop stop-color="#ff8709"/><stop offset="1" stop-color="#fec5fb"/></linearGradient>',
+ '<circle cx="19" cy="14" r="13" fill="#9d95ff"/><circle cx="13" cy="41" r="12" fill="#9d95ff"/><circle cx="23" cy="64" r="11" fill="#9d95ff"/>',
+ '<path d="M8 20H30a7 7 0 0 1 7 7V50a7 7 0 0 1-7 7H20L9 72V57H8a7 7 0 0 1-7-7V27a7 7 0 0 1 7-7Z" fill="#abff84"/>'],next=0;
+var all=[];
+function split(line){
+ var node=line.firstChild,txt=node.data,r=d.createRange(),x=[],i;
+ for(i=0;i<txt.length;i++){r.setStart(node,i);r.setEnd(node,i+1);x.push(r.getBoundingClientRect().left)}
+ var em=parseFloat(getComputedStyle(line).fontSize),x0=x[0];line.textContent='';line.setAttribute('aria-hidden','true');
+ var made=[];
+ for(i=0;i<txt.length;i++){if(txt[i]===' '){line.appendChild(d.createTextNode(' '));continue}
+  var c=d.createElement('span'),g=d.createElement('span');c.className='ch';g.className='gl';g.textContent=txt[i];c.appendChild(g);line.appendChild(c);made.push([c,x[i]-x0])}
+ /* single letters lose their kerning: put each one back where it was */
+ var base=made[0][0].getBoundingClientRect().left,off=0;
+ made.map(function(m){return m[0].getBoundingClientRect().left-base}).forEach(function(now,k){var want=made[k][1]-now-off;if(Math.abs(want)>.05){made[k][0].style.marginLeft=(want/em).toFixed(4)+'em';off+=want}});
+ made.forEach(function(m){all.push(m[0])})}
+function run(el,k,o){o.fill=o.fill||'none';return el.animate(k,o).finished}
+var MOVES={
+ /* i: flips over into a "!" and back */
+ i:function(c,g){return run(g,[{transform:'perspective(3em) rotateX(0)',easing:'cubic-bezier(.5,0,.2,1)'},{transform:'perspective(3em) rotateX(180deg)',offset:.36},{transform:'perspective(3em) rotateX(180deg)',offset:.62,easing:'cubic-bezier(.5,0,.2,1)'},{transform:'perspective(3em) rotateX(360deg)'}],{duration:2100})},
+ /* t: drops out, a project shape takes its place, then t pops back up */
+ t:function(c,g){c.classList.add('slot');var s=d.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 38 75');s.setAttribute('preserveAspectRatio','xMidYMax meet');s.innerHTML=SHAPES[next++%4];c.appendChild(s);
+  return run(g,[{transform:'none'},{transform:'translateY(105%)'}],{duration:280,easing:IN,fill:'forwards'})
+  .then(function(){return run(s,[{transform:'translateY(105%)',opacity:1},{transform:'none',opacity:1}],{duration:520,easing:SPRING,fill:'forwards'})})
+  .then(function(){return run(s,[{transform:'none',opacity:1},{transform:'translateY(-110%)',opacity:1}],{duration:300,delay:1000,easing:IN,fill:'forwards'})})
+  .then(function(){return run(g,[{transform:'translateY(105%)'},{transform:'none'}],{duration:560,easing:SPRING,fill:'forwards'})})
+  .then(function(){s.remove();g.getAnimations().forEach(function(a){a.cancel()});c.classList.remove('slot')})},
+ /* o: squashes, jumps and lands */
+ o:function(c,g){g.style.transformOrigin='50% 92%';return run(g,[{transform:'none',easing:'ease-out'},{transform:'scale(1.14,.72)',offset:.2,easing:OUT},{transform:'translateY(-.34em) scale(.94,1.08)',offset:.5,easing:IN},{transform:'scale(1.12,.8)',offset:.76,easing:'ease-out'},{transform:'none'}],{duration:950})},
+ /* s: spins on its axis */
+ s:function(c,g){return run(g,[{transform:'perspective(3em) rotateY(0)'},{transform:'perspective(3em) rotateY(360deg)'}],{duration:1100,easing:'cubic-bezier(.5,0,.2,1)'})},
+ /* e: rolls over once */
+ e:function(c,g){g.style.transformOrigin='48% 60%';return run(g,[{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:1000,easing:'cubic-bezier(.6,-.2,.3,1.2)'})}};
+var busy=new Set(),seen=true;
+function play(c){var m=MOVES[c.textContent.charAt(0)];if(!m||busy.has(c))return;busy.add(c);m(c,c.firstChild).then(function(){busy.delete(c)},function(){busy.delete(c)})}
+function start(){
+ if(h1.classList.contains('ready'))return;
+ var name=h1.textContent.replace(/\s+/g,' ').trim();
+ [].forEach.call(h1.querySelectorAll('.l1,.l2'),split);
+ var sr=d.createElement('span');sr.className='sr';sr.textContent=name;h1.insertBefore(sr,h1.firstChild);
+ all.forEach(function(c,i){c.classList.add('slot');run(c.firstChild,[{transform:'translateY(105%)'},{transform:'none'}],{duration:750,delay:i*50,easing:OUT,fill:'backwards'}).then(function(){c.classList.remove('slot')})});
+ h1.classList.add('ready');
+ all.forEach(function(c){if(MOVES[c.textContent.charAt(0)])c.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')play(c)})});
+ /* one letter at a time, lively at first, then only now and then */
+ var order=[1,17,4,18,12,3,11,13].map(function(i){return all[i]}),n=0;
+ function tick(){if(seen&&!d.hidden){play(order[n%order.length]);n++}setTimeout(tick,n<order.length?1900:4500)}
+ setTimeout(tick,all.length*50+1000)}
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(h1);
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(start);else start();
 })();
 })();
